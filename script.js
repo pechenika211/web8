@@ -14,7 +14,9 @@
     const form = document.getElementById("feedback-form");
     const submitBtn = document.getElementById("submit");
     const statusEl = document.getElementById("status");
+    const popup = overlay.querySelector(".popup");
     const fields = ["fio", "email", "phone", "org", "message"];
+    let previousFocus = null;
 
     function setStatus(text, type) {
         statusEl.textContent = text;
@@ -66,13 +68,19 @@
 
     // ---------- Попап и History API ----------
     function showPopup() {
+        previousFocus = document.activeElement;
         overlay.hidden = false;
+        document.body.style.overflow = "hidden";
         document.getElementById("fio").focus();
     }
 
     function hidePopup() {
         overlay.hidden = true;
+        document.body.style.overflow = "";
         setStatus("");
+        if (previousFocus && typeof previousFocus.focus === "function") {
+            previousFocus.focus();
+        }
     }
 
     function openForm() {
@@ -108,6 +116,24 @@
     document.addEventListener("keydown", function (event) {
         if (event.key === "Escape" && !overlay.hidden) {
             closeForm();
+        }
+
+        if (event.key === "Tab" && !overlay.hidden) {
+            const focusable = popup.querySelectorAll(
+                'button:not([disabled]), input:not([disabled]), textarea:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'
+            );
+            if (!focusable.length) {
+                return;
+            }
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
         }
     });
 
