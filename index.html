@@ -10,7 +10,7 @@
     <main class="page">
         <h1>Свяжитесь с нами</h1>
         <p>Есть вопрос или предложение? Нажмите на кнопку и напишите нам.</p>
-        <button type="button" id="open-form" class="btn btn-primary">Обратная связь</button>
+        <button type="button" id="open-form" class="btn btn-primary" aria-haspopup="dialog" aria-controls="overlay">Обратная связь</button>
     </main>
 
     <footer class="footer">
@@ -18,12 +18,12 @@
     </footer>
 
     <div id="overlay" class="overlay" hidden>
-        <div class="popup" role="dialog" aria-modal="true" aria-labelledby="popup-title">
+        <div class="popup" role="dialog" aria-modal="true" aria-labelledby="popup-title" tabindex="-1">
             <button type="button" id="close-form" class="close" aria-label="Закрыть">&times;</button>
             <h2 id="popup-title">Обратная связь</h2>
             <form id="feedback-form" novalidate>
                 <label for="fio">ФИО</label>
-                <input type="text" id="fio" name="fio" autocomplete="name" required>
+                <input type="text" id="fio" name="fio" autocomplete="name" placeholder="Иванов Иван Иванович" required>
 
                 <div class="row">
                     <div>
@@ -32,19 +32,19 @@
                     </div>
                     <div>
                         <label for="phone">Телефон</label>
-                        <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" required>
+                        <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7 (999) 123-45-67" required>
                     </div>
                 </div>
 
                 <label for="org">Организация</label>
-                <input type="text" id="org" name="organization" autocomplete="organization" required>
+                <input type="text" id="org" name="organization" autocomplete="organization" placeholder="Название организации" required>
 
                 <label for="message">Сообщение</label>
-                <textarea id="message" name="message" rows="3" required></textarea>
+                <textarea id="message" name="message" rows="3" placeholder="Кратко опишите вопрос" required></textarea>
 
                 <label class="check" for="agree">
                     <input type="checkbox" id="agree" name="agree" required>
-                    <span>Согласен с <a href="#privacy">политикой обработки персональных данных</a></span>
+                    <span>Согласен с обработкой персональных данных</span>
                 </label>
 
                 <button type="submit" id="submit" class="btn btn-primary">Отправить</button>
